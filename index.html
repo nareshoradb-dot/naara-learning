@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAARA Learning Center – AI, PL/SQL, GCP, Unix</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F7FA;--sf:#fff;--tx:#0E1B2C;--mu:#5A6A7C;--ln:#DCE3EA;--ac:#3A2FE0;--ac2:#FF5A4E;--tb:#0E1B2C;--tt:#C9F5D9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0B1320;--sf:#131E30;--tx:#EAF0F7;--mu:#97A6B8;--ln:#24324A;--ac:#8C84FF;--tb:#050A12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0B1320;--sf:#131E30;--tx:#EAF0F7;--mu:#97A6B8;--ln:#24324A;--ac:#8C84FF;--tb:#050A12}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.1;margin:0}
+a{color:inherit}.w{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1080px;margin:auto}
+.logo{font:800 22px 'Bricolage Grotesque',sans-serif;text-decoration:none}.logo i{color:var(--ac2);font-style:normal}
+nav a{margin-left:18px;text-decoration:none;color:var(--mu);font-weight:500}nav a:hover{color:var(--tx)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:700 15px 'DM Sans',sans-serif;cursor:pointer;background:var(--ac);color:#fff;text-decoration:none}
+.btn.c{background:var(--ac2)}.btn.o{background:none;color:var(--tx);border:1.5px solid var(--ln)}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:48px 20px 64px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--mu);font-size:18px;max-width:46ch;margin:18px 0 26px}
+.term{background:var(--tb);color:var(--tt);border-radius:14px;font:14px/1.7 ui-monospace,Menlo,monospace;padding:0 0 16px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(58,47,224,.5)}
+.term b{display:block;background:#1c2a40;color:#8fa3bd;font-weight:500;padding:9px 14px;font-size:12px}
+.term div{padding:2px 16px;white-space:pre-wrap;min-height:1.7em}.term .p{color:#FFB4AD}
+section{padding:56px 0}h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:8px}.sub{color:var(--mu);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px}.card p{margin:0;color:var(--mu);font-size:15px;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu)}.price{font:800 24px 'Bricolage Grotesque';color:var(--tx)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.yt{background:var(--tb);color:#fff;border-radius:18px;padding:34px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.yt p{color:#a9b7c8;margin:6px 0 0;max-width:52ch}
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+form{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:24px;display:grid;gap:14px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select{font:16px 'DM Sans',sans-serif;padding:11px 12px;border:1.5px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--tx);width:100%}
+.sum{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:24px}
+.sum ul{padding-left:18px;color:var(--mu)}.tot{font:800 34px 'Bricolage Grotesque'}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pay label{font-weight:500;border:1.5px solid var(--ln);border-radius:9px;padding:10px;text-align:center;cursor:pointer;display:block}
+.pay input{display:none}.pay input:checked+span{color:var(--ac);font-weight:700}.pay label:has(input:checked){border-color:var(--ac)}
+.ok{display:none;background:color-mix(in srgb,#1aa56b 15%,transparent);border:1px solid #1aa56b;border-radius:10px;padding:14px;font-weight:500}
+.err{color:#d6382c;font-size:13px;min-height:1em}
+footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:14px}
+#cb{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20}
+#fab{width:58px;height:58px;border-radius:50%;background:var(--ac2);color:#fff;border:0;font-size:26px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#box{display:none;position:absolute;right:0;bottom:70px;width:min(350px,calc(100vw - 36px));height:min(480px,70vh);background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#box.on{display:flex}#box header{background:var(--ac);color:#fff;padding:12px 16px;font-weight:700}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:14.5px;line-height:1.45}.m.b{background:var(--bg);border:1px solid var(--ln)}.m.u{background:var(--ac);color:#fff;align-self:flex-end}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.qs button{border:1px solid var(--ln);background:none;color:var(--tx);border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer}
+#cf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--ln)}#cf input{flex:1}
+.bk{display:inline-block;margin:10px 0 24px;color:var(--ac);font-weight:700;text-decoration:none}
+.dt{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:start;padding-bottom:40px}.dt h1{font-size:clamp(32px,5vw,50px);margin:10px 0 14px}.dt p{color:var(--mu)}.dt ul{padding-left:20px}.dt li{margin:6px 0}.dt h3{margin:26px 0 8px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:22px;position:sticky;top:16px}.box .price{display:block;font-size:34px;margin:6px 0 14px}.box .btn{width:100%;text-align:center}
+.wa{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;background:#25D366;color:#053b1b;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.card a.t{text-decoration:none}.btns{display:flex;gap:8px}.btns .btn{flex:1;text-align:center;padding:11px 8px}
+@media(max-width:800px){.dt{grid-template-columns:1fr}.hero,.reg{grid-template-columns:1fr}nav a:not(.keep){display:none}}
+</style></head><body>
+<header><a class="logo" href="#">NAARA<i>.</i>learning</a><nav><a href="#courses">Courses</a><a href="#learn">Learn</a><a href="#youtube">YouTube</a><a class="keep btn" href="#register">Register</a></nav></header>
+
+<main id="home">
+<div class="w hero">
+<div><h1>Learn the skills AI is changing. Practise them for real.</h1>
+<p>Live, hands-on training in ChatGPT and AI tools, PL/SQL, GCP and Unix from NAARA Learning Center. Register in two minutes and pay online.</p>
+<a class="btn c" href="#register">Register for a course</a> <a class="btn o" href="#courses">See courses</a></div>
+<div class="term" aria-hidden="true"><b>naara@learn ~ session</b><div id="t1"></div><div id="t2"></div><div id="t3"></div><div id="t4"></div></div>
+</div>
+
+<section id="courses"><div class="w"><h2>Courses</h2><p class="sub">Every course includes live sessions, recordings and a certificate.</p>
+<div class="grid" id="cg"></div></div></section>
+
+<section id="learn"><div class="w"><h2>Learning resources</h2><p class="sub">Short reads to get you started. Tap any card to open it.</p><div class="grid" id="ag"></div></div></section>
+<section id="youtube"><div class="w"><div class="yt"><div><h2>Free lessons on YouTube</h2><p>Short tutorials on AI tools, SQL and cloud, published on the NAARA Learning Center channel. Watch first, then join a course when you’re ready.</p></div>
+<a class="btn c" target="_blank" rel="noopener" href="https://www.youtube.com/@NAARA_Learning_Center">Watch on YouTube</a></div></div></section>
+
+<section id="register"><div class="w"><h2>Register and pay</h2><p class="sub">Pick a course, enter your details, choose how to pay.</p>
+<div class="reg">
+<form id="f" novalidate>
+<label>Full name<input id="n" autocomplete="name"></label>
+<label>Email<input id="e" type="email" autocomplete="email"></label>
+<label>Mobile number<input id="p" type="tel" autocomplete="tel"></label>
+<label>Course<select id="c"></select></label>
+<div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Payment method</div>
+<div class="pay"><label><input type="radio" name="pm" value="UPI" checked><span>UPI</span></label><label><input type="radio" name="pm" value="Card"><span>Card</span></label><label><input type="radio" name="pm" value="Net banking"><span>Net banking</span></label></div></div>
+<div class="err" id="er"></div>
+<button class="btn c" type="submit" id="pb">Pay and register</button>
+<div class="ok" id="ok"></div>
+</form>
+<div class="sum"><h3>Order summary</h3><p id="sc" style="color:var(--mu)"></p><div class="tot" id="st"></div>
+<ul><li>Live online sessions with recordings</li><li>Practice labs and assignments</li><li>Certificate of completion</li><li>Doubt support on WhatsApp</li></ul></div>
+</div></div></section>
+</main>
+<section id="detail" style="display:none"><div class="w" id="dv"></div></section>
+
+<footer><div class="w">© 2026 NAARA Learning Center · <a href="https://www.youtube.com/@NAARA_Learning_Center" target="_blank" rel="noopener">YouTube</a></div></footer>
+
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp us</a>
+<div id="cb"><div id="box" role="dialog" aria-label="NAARA assistant"><header>NAARA Assistant</header><div id="msgs" aria-live="polite"></div>
+<div class="qs" id="qs"></div>
+<form id="cf"><input id="ci" placeholder="Ask about courses, fees…" aria-label="Message"><button class="btn" type="submit">Send</button></form></div>
+<button id="fab" aria-label="Open chat">💬</button></div>
+
+<script>
+var C=[
+{id:"gpt",t:"ChatGPT & AI Tools",d:"Prompting, automation and daily workflows with ChatGPT and other AI tools.",p:2999,w:"4 weeks",l:"Beginner"},
+{id:"sql",t:"SQL & PL/SQL",d:"Queries, procedures, packages, triggers and performance tuning on Oracle.",p:4499,w:"6 weeks",l:"Beginner to Intermediate"},
+{id:"gcp",t:"Google Cloud (GCP)",d:"Compute, storage, BigQuery, IAM and deploying real projects on GCP.",p:5999,w:"6 weeks",l:"Intermediate"},
+{id:"unx",t:"Unix & Shell Scripting",d:"Commands, file systems, permissions, cron and shell automation.",p:2499,w:"3 weeks",l:"Beginner"},
+{id:"ai",t:"AI for Working Professionals",d:"Use AI to write, analyse and report faster in your current job.",p:3499,w:"4 weeks",l:"Beginner"},
+{id:"job",t:"Interview & Career Skills",d:"Resume building, mock interviews and project walkthroughs for IT roles.",p:1999,w:"2 weeks",l:"All levels"}];
+/* ===== EDIT HERE: contact settings ===== */
+var WHATSAPP="919742911955"; /* country code + number, digits only, e.g. 919876543210 */
+var SHEET_URL=""; /* paste your Google Apps Script web app URL here */
+function waUrl(m){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m)}
+function sendSheet(o){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)})}catch(x){}}
+/* ===== EDIT HERE: prices in rupees ===== */
+var PRICE={gpt:99,sql:199,gcp:499,unx:99,ai:199,job:199,py:199,da:499,dev:499,pe:299};
+/* ===== EDIT HERE: extra courses ===== */
+C.push({id:"py",t:"Python for Beginners",d:"Learn Python from zero: variables, functions, files and small automation projects.",p:0,w:"5 weeks",l:"Beginner"},
+{id:"da",t:"Data Analytics with Power BI",d:"Clean data, build dashboards and present insights using Excel, SQL and Power BI.",p:0,w:"6 weeks",l:"Intermediate"},
+{id:"dev",t:"DevOps: Docker & Kubernetes",d:"Containers, CI/CD pipelines and deploying apps on Kubernetes.",p:0,w:"8 weeks",l:"Intermediate"},
+{id:"pe",t:"Prompt Engineering",d:"Write prompts that give reliable results from ChatGPT, Gemini and other AI models.",p:0,w:"3 weeks",l:"Beginner"});
+C.forEach(function(c){if(PRICE[c.id]!=null)c.p=PRICE[c.id]});
+var S={
+gpt:["How ChatGPT works and what it can and cannot do","Writing clear prompts with role, context and format","Using AI for emails, reports and study notes","Automating repeat tasks with AI tools","Safe use: privacy, accuracy and fact-checking"],
+sql:["SELECT, joins, grouping and subqueries","Tables, constraints and indexes","PL/SQL blocks, variables and control flow","Cursors, procedures, functions and packages","Triggers, exception handling and tuning"],
+gcp:["Cloud basics, projects and billing","Compute Engine, Cloud Storage and networking","IAM roles and security","BigQuery and data pipelines","Deploying an app on Cloud Run"],
+unx:["Files, directories and navigation","Permissions, users and processes","grep, sed, awk and pipes","Shell scripting with loops and conditions","Scheduling jobs with cron"],
+ai:["Finding AI use cases in your own job","Drafting, summarising and translating faster","Analysing data and spreadsheets with AI","Building simple repeatable AI workflows"],
+job:["Resume and LinkedIn profile review","Mock technical interviews","Explaining your projects clearly","HR questions and salary talk"],
+py:["Setup, variables and data types","Loops, functions and error handling","Files, CSV and working with APIs","Mini projects: automation scripts"],
+da:["Excel and SQL for analysis","Data cleaning and modelling","Power BI reports and DAX basics","Final dashboard project"],
+dev:["Linux and Git refresher","Docker images and containers","CI/CD pipelines","Kubernetes pods, services and deployments","Monitoring and troubleshooting"],
+pe:["Prompt structure and techniques","Few-shot examples and step-by-step prompting","Prompts for writing, coding and analysis","Testing and improving prompts"]};
+var A=[
+{id:"a-chatgpt-start",t:"5 ChatGPT prompts every beginner should try",s:"Simple prompts that save time on day one.",b:["Start by telling ChatGPT who it should be: “Act as a patient tutor for a beginner.” A role makes answers more focused.","Then give context and a goal: “I am learning SQL. Explain joins with a small example.” The more specific you are, the better the answer.","Ask for a format: a table, 5 bullet points or a step-by-step plan. Finally, ask it to check its own answer and list anything it is unsure about."]},
+{id:"a-sql-vs-plsql",t:"SQL vs PL/SQL: what is the difference?",s:"One asks the database questions, the other adds programming.",b:["SQL is the language you use to query and change data: SELECT, INSERT, UPDATE and DELETE. Each statement runs one at a time.","PL/SQL is Oracle’s extension that adds variables, loops, conditions and error handling. You group code into procedures, functions and packages stored in the database.","Learn SQL first. Move to PL/SQL when you need business logic that runs inside the database."]},
+{id:"a-unix-commands",t:"10 Unix commands you will use every day",s:"A starter kit for the terminal.",b:["Navigate with pwd, ls and cd. Create and remove with mkdir, cp, mv and rm.","Read files with cat, head and tail. Search inside them with grep.","Check running work with ps and top, and change access with chmod. Practise each one in a safe test folder."]},
+{id:"a-gcp-free",t:"Getting started on GCP with the free tier",s:"Learn Google Cloud without surprise bills.",b:["Create a Google Cloud account and a new project. Set a budget alert before you create anything.","Try Cloud Storage, Compute Engine and BigQuery first. They cover most beginner exercises.","Delete resources when you finish each lab so nothing keeps running and billing."]}];
+$a=function(i){return A.filter(function(x){return x.id===i})[0]};
+var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
+var $=function(i){return document.getElementById(i)};
+$("cg").innerHTML=C.map(function(c){return '<div class="card"><span class="tag">'+c.l+'</span><h3>'+c.t+'</h3><p>'+c.d+'</p><div class="meta"><span>'+c.w+' · live online</span><span class="price">'+inr(c.p)+'</span></div><div class="btns"><a class="btn o" href="#c-'+c.id+'">View details</a><button class="btn" data-c="'+c.id+'">Enroll</button></div></div>'}).join("");
+$("ag").innerHTML=A.map(function(a){return '<div class="card"><span class="tag">Article</span><h3>'+a.t+'</h3><p>'+a.s+'</p><a class="btn o" style="text-align:center" href="#'+a.id+'">Read more</a></div>'}).join("");
+$("c").innerHTML=C.map(function(c){return '<option value="'+c.id+'">'+c.t+' – '+inr(c.p)+'</option>'}).join("");
+function sum(){var c=C.filter(function(x){return x.id===$("c").value})[0];$("sc").textContent=c.t+" · "+c.w;$("st").textContent=inr(c.p);return c}
+$("c").onchange=sum;sum();
+document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){$("c").value=b.dataset.c;sum();$("register").scrollIntoView();$("n").focus()}});
+$("f").onsubmit=function(ev){ev.preventDefault();var n=$("n").value.trim(),e=$("e").value.trim(),p=$("p").value.replace(/\D/g,"");
+if(n.length<2)return $("er").textContent="Enter your full name.";
+if(!/^\S+@\S+\.\S+$/.test(e))return $("er").textContent="Enter a valid email address.";
+if(p.length<10)return $("er").textContent="Enter a 10-digit mobile number.";
+$("er").textContent="";var c=sum(),m=document.querySelector("[name=pm]:checked").value,pb=$("pb");pb.disabled=true;pb.textContent="Processing payment…";
+setTimeout(function(){var id="NAARA"+Date.now().toString().slice(-6);
+try{var a=JSON.parse(localStorage.getItem("naara")||"[]");a.push({id:id,n:n,e:e,p:p,c:c.id,m:m});localStorage.setItem("naara",JSON.stringify(a))}catch(x){}
+sendSheet({id:id,time:new Date().toISOString(),name:n,email:e,phone:p,course:c.t,amount:c.p,method:m});pb.style.display="none";var o=$("ok");o.style.display="block";o.textContent="Registered, "+n+"! Receipt "+id+": "+inr(c.p)+" paid by "+m+" for "+c.t+". We will email joining details to "+e+".";},1400)};
+/* terminal */
+var L=[["t1","$ ask-ai \"explain PL/SQL cursors\"","p"],["t2","→ A cursor is a pointer to a query result set…"],["t3","$ gcloud run deploy naara-app"],["t4","✔ Service live. Skill unlocked."]];
+function ty(i,j){if(i>=L.length)return;var l=L[i],el=$(l[0]);if(j<=l[1].length){el.textContent=l[1].slice(0,j);setTimeout(function(){ty(i,j+1)},18)}else setTimeout(function(){ty(i+1,0)},300)}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){L.forEach(function(l){$(l[0]).textContent=l[1]})}else ty(0,0);
+/* chatbot */
+var KB=[
+[/hi|hello|hey|namaste/,"Hello! I’m the NAARA assistant. Ask me about courses, fees, duration or how to register."],
+[/fee|price|cost|₹|rs|how much/,"Fees: "+C.map(function(c){return c.t+" "+inr(c.p)}).join("; ")+"."],
+[/chatgpt|gpt|ai\b|prompt/,"Our ChatGPT & AI Tools course runs 4 weeks and covers prompting and automation. There is also AI for Working Professionals."],
+[/sql|plsql|pl\/sql|oracle|database/,"SQL & PL/SQL is a 6-week course: queries, procedures, packages, triggers and tuning."],
+[/gcp|google|cloud|bigquery/,"Google Cloud (GCP) is a 6-week course covering compute, storage, BigQuery, IAM and deployments."],
+[/unix|linux|shell|script/,"Unix & Shell Scripting is a 3-week beginner course with hands-on practice."],
+[/pay|upi|card|bank|refund/,"You can pay online by UPI, card or net banking while registering. Ask the team on WhatsApp for refund questions."],
+[/register|enrol|enroll|join|sign/,"Scroll to “Register and pay”, choose a course, fill your details and pay. You get a receipt instantly."],
+[/youtube|video|free|channel/,"Free lessons are on our YouTube channel: @NAARA_Learning_Center."],
+[/certificate|cert/,"Yes, every course ends with a certificate of completion."],
+[/duration|long|weeks|time|batch|schedule/,"Courses run 2 to 6 weeks with live online sessions and recordings."]];
+function add(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;$("msgs").appendChild(d);$("msgs").scrollTop=1e9}
+function ans(q){q=q.toLowerCase();for(var i=0;i<KB.length;i++)if(KB[i][0].test(q))return KB[i][1];return "I’m not sure about that. Try asking about courses, fees, payment or registration."}
+function ask(q){add(q,"u");setTimeout(function(){add(ans(q),"b")},350)}
+["Course fees","How to register","Payment options","Free videos"].forEach(function(q){var b=document.createElement("button");b.textContent=q;b.onclick=function(){ask(q)};$("qs").appendChild(b)});
+$("fab").onclick=function(){var b=$("box");b.classList.toggle("on");if(b.classList.contains("on")&&!$("msgs").children.length)add("Hi! Ask me about courses, fees or registration.","b")};
+$("cf").onsubmit=function(e){e.preventDefault();var v=$("ci").value.trim();if(v){ask(v);$("ci").value=""}};
+/* routing: #c-id = course page, #a-id = article page */
+function route(){var h=location.hash.slice(1),c=C.filter(function(x){return "c-"+x.id===h})[0],a=$a(h),d=$("dv"),home=$("home");
+if(c){d.innerHTML='<a class="bk" href="#courses">← All courses</a><div class="dt"><div><span class="tag">'+c.l+'</span><h1>'+c.t+'</h1><p>'+c.d+' Live online sessions, recordings, practice labs and a certificate are included.</p><h3>What you will learn</h3><ul>'+(S[c.id]||[]).map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><h3>Duration</h3><p>'+c.w+' of live online classes.</p></div><div class="box"><div style="color:var(--mu)">Course fee</div><span class="price">'+inr(c.p)+'</span><button class="btn c" id="en">Enroll now</button><a class="btn o" style="margin-top:8px;display:block" target="_blank" rel="noopener" href="'+waUrl("Hi NAARA, I want to know about "+c.t)+'">Ask on WhatsApp</a></div></div>';
+$("en").onclick=function(){$("c").value=c.id;sum();location.hash="register"};document.title=c.t+" – NAARA Learning Center"}
+else if(a){d.innerHTML='<a class="bk" href="#learn">← All resources</a><div class="dt"><div><span class="tag">Article</span><h1>'+a.t+'</h1>'+a.b.map(function(x){return '<p>'+x+'</p>'}).join("")+'</div><div class="box"><strong>Want to go deeper?</strong><p>Join a live course and practise with a trainer.</p><a class="btn c" href="#courses">See courses</a></div></div>';document.title=a.t+" – NAARA Learning Center"}
+else{home.style.display="";$("detail").style.display="none";document.title="NAARA Learning Center – AI, PL/SQL, GCP, Unix";var t=h&&$(h);if(t)t.scrollIntoView();else if(!h)scrollTo(0,0);return}
+home.style.display="none";$("detail").style.display="block";scrollTo(0,0)}
+$("wa").href=waUrl("Hi NAARA, I want to know about your courses");
+addEventListener("hashchange",route);route();
+</script></body></html>
